@@ -13,7 +13,7 @@
 // app.use(helmet());
 // app.use("/api/auth", authRoutes);
 
-// // Allow frontend to communicate with backends
+// // Allow frontend to communicate with backend
 // app.use(
 //   cors({
 //     origin: process.env.FRONTEND_URL || "http://localhost:5173",
