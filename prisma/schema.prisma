@@ -42,8 +42,20 @@ model products {
   rating         Float?     @default(0)
   total_reviews  Int?       @default(0)
   featured       Boolean?   @default(false)
+  isDeal         Boolean    @default(false)
   status         String?    @default("ACTIVE") @db.VarChar(20)
   created_at     DateTime?  @default(now()) @db.Timestamp(6)
   updated_at     DateTime?  @default(now()) @db.Timestamp(6)
   categories     categories @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_category")
+  
+}
+model Admin {
+  id           String   @id @default(uuid())
+  loginId      String   @unique
+  passwordHash String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admins")
 }

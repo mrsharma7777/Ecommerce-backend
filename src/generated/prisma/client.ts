@@ -56,3 +56,8 @@ export type categories = Prisma.categoriesModel
  * 
  */
 export type products = Prisma.productsModel
+/**
+ * Model Admin
+ * 
+ */
+export type Admin = Prisma.AdminModel

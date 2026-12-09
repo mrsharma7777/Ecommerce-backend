@@ -61,6 +61,7 @@ export type ProductsMinAggregateOutputType = {
   rating: number | null
   total_reviews: number | null
   featured: boolean | null
+  isDeal: boolean | null
   status: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -81,6 +82,7 @@ export type ProductsMaxAggregateOutputType = {
   rating: number | null
   total_reviews: number | null
   featured: boolean | null
+  isDeal: boolean | null
   status: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -102,6 +104,7 @@ export type ProductsCountAggregateOutputType = {
   rating: number
   total_reviews: number
   featured: number
+  isDeal: number
   status: number
   created_at: number
   updated_at: number
@@ -144,6 +147,7 @@ export type ProductsMinAggregateInputType = {
   rating?: true
   total_reviews?: true
   featured?: true
+  isDeal?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -164,6 +168,7 @@ export type ProductsMaxAggregateInputType = {
   rating?: true
   total_reviews?: true
   featured?: true
+  isDeal?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -185,6 +190,7 @@ export type ProductsCountAggregateInputType = {
   rating?: true
   total_reviews?: true
   featured?: true
+  isDeal?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -293,6 +299,7 @@ export type ProductsGroupByOutputType = {
   rating: number | null
   total_reviews: number | null
   featured: boolean | null
+  isDeal: boolean
   status: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -337,6 +344,7 @@ export type productsWhereInput = {
   rating?: Prisma.FloatNullableFilter<"products"> | number | null
   total_reviews?: Prisma.IntNullableFilter<"products"> | number | null
   featured?: Prisma.BoolNullableFilter<"products"> | boolean | null
+  isDeal?: Prisma.BoolFilter<"products"> | boolean
   status?: Prisma.StringNullableFilter<"products"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"products"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"products"> | Date | string | null
@@ -359,6 +367,7 @@ export type productsOrderByWithRelationInput = {
   rating?: Prisma.SortOrderInput | Prisma.SortOrder
   total_reviews?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeal?: Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -384,6 +393,7 @@ export type productsWhereUniqueInput = Prisma.AtLeast<{
   rating?: Prisma.FloatNullableFilter<"products"> | number | null
   total_reviews?: Prisma.IntNullableFilter<"products"> | number | null
   featured?: Prisma.BoolNullableFilter<"products"> | boolean | null
+  isDeal?: Prisma.BoolFilter<"products"> | boolean
   status?: Prisma.StringNullableFilter<"products"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"products"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"products"> | Date | string | null
@@ -406,6 +416,7 @@ export type productsOrderByWithAggregationInput = {
   rating?: Prisma.SortOrderInput | Prisma.SortOrder
   total_reviews?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeal?: Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -435,6 +446,7 @@ export type productsScalarWhereWithAggregatesInput = {
   rating?: Prisma.FloatNullableWithAggregatesFilter<"products"> | number | null
   total_reviews?: Prisma.IntNullableWithAggregatesFilter<"products"> | number | null
   featured?: Prisma.BoolNullableWithAggregatesFilter<"products"> | boolean | null
+  isDeal?: Prisma.BoolWithAggregatesFilter<"products"> | boolean
   status?: Prisma.StringNullableWithAggregatesFilter<"products"> | string | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
@@ -454,6 +466,7 @@ export type productsCreateInput = {
   rating?: number | null
   total_reviews?: number | null
   featured?: boolean | null
+  isDeal?: boolean
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -476,6 +489,7 @@ export type productsUncheckedCreateInput = {
   rating?: number | null
   total_reviews?: number | null
   featured?: boolean | null
+  isDeal?: boolean
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -495,6 +509,7 @@ export type productsUpdateInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -517,6 +532,7 @@ export type productsUncheckedUpdateInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -538,6 +554,7 @@ export type productsCreateManyInput = {
   rating?: number | null
   total_reviews?: number | null
   featured?: boolean | null
+  isDeal?: boolean
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -557,6 +574,7 @@ export type productsUpdateManyMutationInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -578,6 +596,7 @@ export type productsUncheckedUpdateManyInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -617,6 +636,7 @@ export type productsCountOrderByAggregateInput = {
   rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
   featured?: Prisma.SortOrder
+  isDeal?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -647,6 +667,7 @@ export type productsMaxOrderByAggregateInput = {
   rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
   featured?: Prisma.SortOrder
+  isDeal?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -667,6 +688,7 @@ export type productsMinOrderByAggregateInput = {
   rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
   featured?: Prisma.SortOrder
+  isDeal?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -769,6 +791,10 @@ export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type productsCreateWithoutCategoriesInput = {
   name: string
   slug: string
@@ -783,6 +809,7 @@ export type productsCreateWithoutCategoriesInput = {
   rating?: number | null
   total_reviews?: number | null
   featured?: boolean | null
+  isDeal?: boolean
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -803,6 +830,7 @@ export type productsUncheckedCreateWithoutCategoriesInput = {
   rating?: number | null
   total_reviews?: number | null
   featured?: boolean | null
+  isDeal?: boolean
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -853,6 +881,7 @@ export type productsScalarWhereInput = {
   rating?: Prisma.FloatNullableFilter<"products"> | number | null
   total_reviews?: Prisma.IntNullableFilter<"products"> | number | null
   featured?: Prisma.BoolNullableFilter<"products"> | boolean | null
+  isDeal?: Prisma.BoolFilter<"products"> | boolean
   status?: Prisma.StringNullableFilter<"products"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"products"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"products"> | Date | string | null
@@ -873,6 +902,7 @@ export type productsCreateManyCategoriesInput = {
   rating?: number | null
   total_reviews?: number | null
   featured?: boolean | null
+  isDeal?: boolean
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -892,6 +922,7 @@ export type productsUpdateWithoutCategoriesInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -912,6 +943,7 @@ export type productsUncheckedUpdateWithoutCategoriesInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -932,6 +964,7 @@ export type productsUncheckedUpdateManyWithoutCategoriesInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isDeal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -955,6 +988,7 @@ export type productsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   rating?: boolean
   total_reviews?: boolean
   featured?: boolean
+  isDeal?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -977,6 +1011,7 @@ export type productsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   rating?: boolean
   total_reviews?: boolean
   featured?: boolean
+  isDeal?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -999,6 +1034,7 @@ export type productsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   rating?: boolean
   total_reviews?: boolean
   featured?: boolean
+  isDeal?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -1021,12 +1057,13 @@ export type productsSelectScalar = {
   rating?: boolean
   total_reviews?: boolean
   featured?: boolean
+  isDeal?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type productsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "sku" | "brand" | "category_id" | "price" | "discount_price" | "stock" | "image" | "gallery" | "rating" | "total_reviews" | "featured" | "status" | "created_at" | "updated_at", ExtArgs["result"]["products"]>
+export type productsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "sku" | "brand" | "category_id" | "price" | "discount_price" | "stock" | "image" | "gallery" | "rating" | "total_reviews" | "featured" | "isDeal" | "status" | "created_at" | "updated_at", ExtArgs["result"]["products"]>
 export type productsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
 }
@@ -1058,6 +1095,7 @@ export type $productsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     rating: number | null
     total_reviews: number | null
     featured: boolean | null
+    isDeal: boolean
     status: string | null
     created_at: Date | null
     updated_at: Date | null
@@ -1500,6 +1538,7 @@ export interface productsFieldRefs {
   readonly rating: Prisma.FieldRef<"products", 'Float'>
   readonly total_reviews: Prisma.FieldRef<"products", 'Int'>
   readonly featured: Prisma.FieldRef<"products", 'Boolean'>
+  readonly isDeal: Prisma.FieldRef<"products", 'Boolean'>
   readonly status: Prisma.FieldRef<"products", 'String'>
   readonly created_at: Prisma.FieldRef<"products", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"products", 'DateTime'>

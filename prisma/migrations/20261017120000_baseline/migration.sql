@@ -1,0 +1,3 @@
+-- Baseline migration.
+-- Existing database objects are already present.
+-- This migration intentionally makes no database changes.

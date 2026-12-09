@@ -4,6 +4,7 @@ import { upload } from "../middlewares/upload.middleware.js";
 import cloudinary from "../config/cloudinary.js";
 import { uploadToCloudinary, type CloudinaryImage } from "../utils/uploadToCloudinary.js";
 import { generateSku } from "../utils/generateSku.js";
+import { requireAdmin } from "../middlewares/admin.middleware.js";
 
 const router = Router();
 const MAX_PRODUCT_IMAGES = 6;
@@ -101,7 +102,7 @@ router.get("/", async (_req, res) => {
 });
 
 // GET every product for admin, including inactive products.
-router.get("/admin/all", async (_req, res) => {
+router.get("/admin/all", requireAdmin, async (_req, res) => {
   try {
     const products = await prisma.products.findMany({
       orderBy: { created_at: "desc" },
@@ -115,7 +116,7 @@ router.get("/admin/all", async (_req, res) => {
 });
 
 // GET one product for admin, including inactive products.
-router.get("/admin/:id", async (req, res) => {
+router.get("/admin/:id", requireAdmin, async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -158,7 +159,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // CREATE product. The first uploaded Cloudinary URL is the main image; the rest are gallery images.
-router.post("/", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) => {
+router.post("/", requireAdmin, upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) => {
   const newlyUploadedPublicIds: string[] = [];
 
   try {
@@ -172,6 +173,7 @@ router.post("/", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) =>
       discount_price,
       stock,
       featured,
+      isDeal,
       status,
     } = req.body;
 
@@ -229,7 +231,10 @@ router.post("/", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) =>
         gallery: imageUrls.slice(1),
         rating: 0,
         total_reviews: 0,
+        // featured: featured === true || featured === "true",
+        // status: status || "ACTIVE",
         featured: featured === true || featured === "true",
+        isDeal: isDeal === true || isDeal === "true",
         status: status || "ACTIVE",
       },
     });
@@ -247,7 +252,7 @@ router.post("/", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) =>
 });
 
 // UPDATE product. JSON-only updates (for example, active/inactive toggle) keep existing images.
-router.put("/:id", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) => {
+router.put("/:id", requireAdmin, upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) => {
   const newlyUploadedPublicIds: string[] = [];
 
   try {
@@ -271,6 +276,7 @@ router.put("/:id", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) 
       discount_price,
       stock,
       featured,
+      isDeal,
       status,
     } = req.body;
 
@@ -347,6 +353,9 @@ router.put("/:id", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) 
           featured: featured === true || featured === "true",
         }),
         ...(status !== undefined && { status }),
+        ...(isDeal !== undefined && {
+          isDeal: isDeal === true || isDeal === "true",
+        }),
       },
     });
 
@@ -370,7 +379,7 @@ router.put("/:id", upload.array("images", MAX_PRODUCT_IMAGES), async (req, res) 
 });
 
 // DELETE product and its Cloudinary images (if any).
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireAdmin, async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -390,6 +399,40 @@ router.delete("/:id", async (req, res) => {
     console.error("Error deleting product:", error);
     return res.status(500).json({ message: "Failed to delete product" });
   }
+});
+// Admin-only product listing
+router.get("/admin/all", requireAdmin, async (req, res) => {
+  // Keep your existing handler body here.
+});
+
+// Admin-only product details
+router.get("/admin/:id", requireAdmin, async (req, res) => {
+  // Keep your existing handler body here.
+});
+
+// Admin-only product creation
+router.post(
+  "/",
+  requireAdmin,
+  upload.array("images", MAX_PRODUCT_IMAGES),
+  async (req, res) => {
+    // Keep your existing handler body here.
+  }
+);
+
+// Admin-only product update
+router.put(
+  "/:id",
+  requireAdmin,
+  upload.array("images", MAX_PRODUCT_IMAGES),
+  async (req, res) => {
+    // Keep your existing handler body here.
+  }
+);
+
+// Admin-only product deletion
+router.delete("/:id", requireAdmin, async (req, res) => {
+  // Keep your existing handler body here.
 });
 
 export default router;

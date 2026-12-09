@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   categories: 'categories',
-  products: 'products'
+  products: 'products',
+  Admin: 'Admin'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -110,12 +111,25 @@ export const ProductsScalarFieldEnum = {
   rating: 'rating',
   total_reviews: 'total_reviews',
   featured: 'featured',
+  isDeal: 'isDeal',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
+
+
+export const AdminScalarFieldEnum = {
+  id: 'id',
+  loginId: 'loginId',
+  passwordHash: 'passwordHash',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
 
 
 export const SortOrder = {
